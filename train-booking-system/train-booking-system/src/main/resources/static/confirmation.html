@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmation</title>
+<style>
+body{font-family:Arial;background:#f4f4f9;color:#333;padding:2rem;}
+.confirmation{background:#fff;padding:2rem;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+</style>
+</head>
+<body>
+<h1>Booking Confirmation</h1>
+<section class="confirmation" id="confirmationDetails"></section>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const details=JSON.parse(localStorage.getItem('bookingDetails'));
+if(!details){alert('No booking found!');window.location='index.html';}
+document.getElementById('confirmationDetails').innerHTML=`
+<p>Train: ${details.train.name}</p>
+<p>From: ${details.train.from} To: ${details.train.to}</p>
+<p>Date: ${details.train.date}</p>
+<p>Price: ${details.train.price}</p>
+<p>Passenger Name: ${details.name}</p>
+<p>Age: ${details.age}</p>
+<p>Gender: ${details.gender}</p>
+<p>Seat Preference: ${details.seat}</p>
+<p><strong>Booking Confirmed!</strong></p>
+<a href="index.html"><button>Book Another Ticket</button></a>
+`;
+});
+</script>
+</body>
+</html>

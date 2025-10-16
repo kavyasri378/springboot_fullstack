@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Train Form</title>
+</head>
+<body>
+<h1 th:text="${train.id == null} ? 'Add Train' : 'Edit Train'"></h1>
+
+<form th:action="${train.id == null} ? @{/trains} : @{/trains/update/{id}(id=${train.id})}" 
+      th:object="${train}" method="post">
+    <label>Train Name:
+        <input type="text" th:field="*{name}" placeholder="Train Name" required/>
+    </label><br/>
+
+    <label>Source:
+        <input type="text" th:field="*{source}" placeholder="Source Station" required/>
+    </label><br/>
+
+    <label>Destination:
+        <input type="text" th:field="*{destination}" placeholder="Destination Station" required/>
+    </label><br/>
+
+    <label>Base Price:
+        <input type="number" th:field="*{basePrice}" step="0.01" placeholder="Base Price" required/>
+    </label><br/>
+
+    <label>Discount Percentage:
+        <input type="number" th:field="*{discountPercentage}" step="0.01" placeholder="Discount %"/>
+    </label><br/>
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/trains">Back to Train List</a>
+</body>
+</html>

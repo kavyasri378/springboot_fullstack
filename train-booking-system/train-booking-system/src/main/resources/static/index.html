@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Ticket Booking</title>
+<style>
+    /* Basic CSS same as before */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:Arial;
+    background:#f4f4f9;
+    color:#333;
+}
+header{
+    background:#ff4c4c;
+    color:#fff;
+    text-align:center;
+    padding:1rem;
+}
+main{
+    padding:2rem;
+}
+.search-form, .train-list
+{
+    background:#fff;
+    padding:2rem;
+    margin:2rem auto;
+    border-radius:8px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    width: 400px;
+}
+input, button{
+    width:100%;
+    padding:0.8rem;
+    margin-bottom:1rem;
+    border-radius:4px;
+    border:1px solid #ccc;
+}
+button{
+    background:#ff4c4c;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    background:#e04343;
+}
+.train-list li{
+    list-style:none;
+    background:#fff;
+    padding:1rem;
+    margin-bottom:1rem;
+    border-radius:8px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+footer{
+    text-align:center;
+    padding:1rem;
+    background:#333;
+    color:#fff;
+}
+</style>
+</head>
+<body>
+<header><h1>Train Ticket Booking</h1></header>
+<main>
+<section class="search-form">
+<h2>Find Your Train</h2>
+<form id="searchForm">
+<input type="text" id="from" placeholder="From" required>
+<input type="text" id="to" placeholder="To" required>
+<input type="date" id="date" required>
+<button type="submit">Search</button>
+</form>
+</section>
+<section class="train-list">
+<h2>Available Trains</h2>
+<ul id="trainList"></ul>
+</section>
+</main>
+<footer>&copy; 2025 Train Ticket Booking</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const trains=[
+{id:1,name:'Express 101',from:'Delhi',to:'Mumbai',date:'2025-10-20',price:'₹1500'},
+{id:2,name:'Superfast 202',from:'Delhi',to:'Chennai',date:'2025-10-21',price:'₹1800'},
+{id:3,name:'Shatabdi 303',from:'Delhi',to:'Bangalore',date:'2025-10-22',price:'₹2000'}
+];
+const searchForm=document.getElementById('searchForm');
+const trainList=document.getElementById('trainList');
+
+searchForm.addEventListener('submit',(e)=>{
+e.preventDefault();
+const from=document.getElementById('from').value.trim().toLowerCase();
+const to=document.getElementById('to').value.trim().toLowerCase();
+const date=document.getElementById('date').value;
+
+const filtered=trains.filter(t=>t.from.toLowerCase()===from && t.to.toLowerCase()===to && t.date===date);
+trainList.innerHTML='';
+if(filtered.length===0){trainList.innerHTML='<li>No trains found!</li>';}
+else{
+filtered.forEach(t=>{
+const li=document.createElement('li');
+li.innerHTML=`
+<strong>${t.name}</strong><br>
+From: ${t.from} To: ${t.to}<br>
+Date: ${t.date}<br>
+Price: ${t.price}<br>
+<a href="booking.html" onclick='localStorage.setItem("selectedTrain",JSON.stringify(${JSON.stringify(t)}))'>
+<button>Book Now</button></a>
+`;
+trainList.appendChild(li);
+});
+}
+});
+});
+</script>
+</body>
+</html>
